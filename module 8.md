@@ -18,20 +18,53 @@ To write a C program print the lowercase English word corresponding to the numbe
 4.	Exit the program.
  
 ## Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main() {
+    int n;
+    scanf("%d", &n);
 
+    switch (n) {
+        case 1:
+            printf("one\n");
+            break;
+        case 2:
+            printf("two\n");
+            break;
+        case 3:
+            printf("three\n");
+            break;
+        case 4:
+            printf("four\n");
+            break;
+        case 5:
+            printf("five\n");
+            break;
+        case 6:
+            printf("six\n");
+            break;
+        case 7:
+            printf("seven\n");
+            break;
+        case 8:
+            printf("eight\n");
+            break;
+        case 9:
+            printf("nine\n");
+            break;
+        default:
+            printf("Greater than 9\n");
+            break;
+    }
 
+    return 0;
+}
 
-
+```
 ## Output:
 
-
-//paste your output here
-
-
-
-
+<img width="167" height="126" alt="image" src="https://github.com/user-attachments/assets/e92c29ac-d24d-49ae-bf97-c555ce01fb0c" />
 
 
 ## Result:
@@ -54,21 +87,43 @@ To write a C program to print ten space-separated integers in a single line deno
 6.	End
  
 ## Program:
+```
+#include <stdio.h>
+#include <string.h>
 
-//type your code here
+int main() {
+    char s[1000];
+    int freq[10] = {0}; 
+    
+    if (scanf("%999s", s) != 1) {
+        return 1;
+    }
 
+    
+    for (int i = 0; s[i] != '\0'; i++) {
+        
+        if (s[i] >= '0' && s[i] <= '9') {
+            freq[s[i] - '0']++; 
+        }
+    }
 
+    
+    for (int i = 0; i < 10; i++) {
+        printf("%d", freq[i]);
+        if (i < 9) {
+            printf(" "); 
+        }
+    }
+    printf("\n");
 
+    return 0;
+}
+
+```
 
 ## Output:
 
-
-//paste your output here
-
-
-
-
-
+<img width="339" height="182" alt="image" src="https://github.com/user-attachments/assets/6fd4d66e-2909-4dcc-8dfc-68b3bd6b5370" />
 
 ## Result:
 Thus, the program is verified successfully
@@ -93,20 +148,76 @@ Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
  
 ## Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-//type your code here
+// Helper function to generate the next permutation in lexicographical order
+int next_permutation(int n, char **s) {
+    int i = n - 1;
+    while (i > 0 && strcmp(s[i - 1], s[i]) >= 0) {
+        i--;
+    }
+    if (i <= 0) {
+        return 0; // All permutations have been generated
+    }
 
+    int j = n - 1;
+    while (strcmp(s[i - 1], s[j]) >= 0) {
+        j--;
+    }
 
+    // Swap s[i - 1] and s[j]
+    char *temp = s[i - 1];
+    s[i - 1] = s[j];
+    s[j] = temp;
 
+    // Reverse the suffix starting at index i
+    j = n - 1;
+    while (i < j) {
+        temp = s[i];
+        s[i] = s[j];
+        s[j] = temp;
+        i++;
+        j--;
+    }
 
+    return 1;
+}
+
+int main() {
+    char **s;
+    int n;
+
+    // Read number of strings
+    scanf("%d", &n);
+
+    // Dynamically allocate memory for array of string pointers
+    s = calloc(n, sizeof(char *));
+    for (int i = 0; i < n; i++) {
+        s[i] = calloc(11, sizeof(char));
+        scanf("%s", s[i]);
+    }
+
+    do {
+        for (int i = 0; i < n; i++) {
+            printf("%s%c", s[i], i == n - 1 ? '\n' : ' ');
+        }
+    } while (next_permutation(n, s));
+
+    
+    for (int i = 0; i < n; i++) {
+        free(s[i]);
+    }
+    free(s);
+
+    return 0;
+}
+```
 ## Output:
 
-
-//paste your output here
-
-
-
-
+<img width="245" height="291" alt="image" src="https://github.com/user-attachments/assets/8b61115d-6182-4971-9bde-e7b00ea34621" />
 
 
 ## Result:

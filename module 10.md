@@ -10,13 +10,30 @@ To write a C program to search a given element in the given linked list.
 4.	Call the search function and perform other linked list operations as needed.
  
 ## Program:
+```
+struct Node {
+    int data;
+    struct Node *next;
+} *head = NULL;
 
-//type your code here
+void search(int data) {
+    struct Node *temp = head;
+    int location = 1;
+    while (temp != NULL) {
+        if (temp->data == data) {
+            printf("item %d found at location %d\n", data, location);
+            return;
+        }
+        temp = temp->next;
+        location++;
+    }
+    printf("Item not found\n");
+}
 
+```
 ## Output:
 
-//paste your output here
-
+<img width="1289" height="426" alt="image" src="https://github.com/user-attachments/assets/3dc7ba8c-6209-4e80-a306-fc28371aa5dd" />
 
 
 ## Result:
@@ -34,12 +51,30 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 ## Program:
+```
+struct Node{
+    float data; 
+    struct Node *next;
+}*head;
 
-//type your code here
+void insert(float data) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
 
+    if (head == NULL) {
+        head = newNode;
+    } else {
+        struct Node *temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newNode;
+    }
+}
+```
 ## Output:
-
-//paste your output here
+<img width="1278" height="434" alt="image" src="https://github.com/user-attachments/assets/b8d1d899-afea-4b39-9702-550e8e27486e" />
 
  
 ## Result:
@@ -59,12 +94,25 @@ To write a C program to traverse a doubly linked list.
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 ## Program:
+```
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    int data;
+}*head;
 
-//type your code here
-
+void display() {
+    struct Node *temp = head;
+    while (temp != NULL) {
+        printf("%d\n", temp->data);
+        temp = temp->next;
+    }
+}
+```
 ## Output:
+<img width="1293" height="419" alt="image" src="https://github.com/user-attachments/assets/19d57645-ac69-4338-90b4-746fe5ba8d91" />
 
-//paste your output here
 
 
 ## Result:
@@ -85,12 +133,38 @@ To write a C program to insert an element in doubly linked list
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 ## Program:
+```
+struct Node 
+{
+    struct Node *prev;
+    struct Node *next;
+    float data;
+} *head;
 
-//type your code here
-
+void insert(float data) {
+    struct Node *ptr = (struct Node *)malloc(sizeof(struct Node));
+    if (ptr == NULL) {
+        printf("OVERFLOW\n");
+        return;
+    }
+    ptr->data = data;
+    ptr->next = NULL;
+    
+    if (head == NULL) {
+        ptr->prev = NULL;
+        head = ptr;
+    } else {
+        struct Node *temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = ptr;
+        ptr->prev = temp;
+    }
+}
+```
 ## Output:
-
-//paste your output here
+<img width="1292" height="402" alt="image" src="https://github.com/user-attachments/assets/32662584-35c8-4cd2-843c-0f1bdc1b4b41" />
 
 
 ## Result:
@@ -124,15 +198,26 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 
 ## Program:
-
-//type your code here
+```
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
+void delete(){
+    if (head == NULL){
+        printf("List is empty");
+        return;
+        
+    }
+    struct Node *temp = head;
+    head = head->next;
+    free(temp);
+    printf("Node deleted from the begining ...\n");
+}
+```
 
 ## Output:
-
-//paste your output here
-
-
-
+<img width="1289" height="562" alt="image" src="https://github.com/user-attachments/assets/32e0c3f3-ed2e-4b97-bba9-8dc1cd6b3cea" />
 
 
 ## Result:

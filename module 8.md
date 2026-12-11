@@ -239,20 +239,35 @@ To write a C program to print a pattern of numbers from 1 to n as shown below.
 7.	End
  
 ## Program:
+```
+#include <stdio.h>
 
-//type your code here
-
-
-
-
+int main() {
+    int n, i, j, min;
+    
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+    
+    int len = n * 2 - 1;
+    
+    for (i = 0; i < len; i++) {
+        for (j = 0; j < len; j++) {
+            // Find the minimum distance to any of the four borders
+            min = i < j ? i : j;
+            min = min < len - i - 1 ? min : len - i - 1;
+            min = min < len - j - 1 ? min : len - j - 1;
+            
+            printf("%d ", n - min);
+        }
+        printf("\n");
+    }
+    
+    return 0;
+}
+```
 ## Output:
 
-
-//paste your output here
-
-
-
-
+<img width="379" height="479" alt="image" src="https://github.com/user-attachments/assets/ebd1001f-fa30-4b99-934e-aae1900c88ce" />
 
 
 ## Result:
@@ -278,20 +293,31 @@ o	Call the square() function and display the result.
 5.	End.
 
 ## Program:
+```
+#include <stdio.h>
 
-//type your code here
+// Function declaration
+int square();
 
-
-
-
+int main() {
+    int result;
+    result = square();
+    
+    printf("The square of the number is: %d\n", result);
+    
+    return 0;
+}
+int square() {
+    int num;
+    
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    
+    return num * num;
+}
+```
 ## Output:
-
-
-//paste your output here
-
-
-
-
+<img width="427" height="172" alt="image" src="https://github.com/user-attachments/assets/2a7a12f6-3220-4804-9c27-7442d373bc4b" />
 
 
 ## Result:

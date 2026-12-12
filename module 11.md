@@ -11,10 +11,30 @@ To write a C program to create a function to find the greatest number
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 ## Program:
-//type your code here
+```
+#include <stdio.h>
 
+int max(int x, int y) {
+    return (x > y) ? x : y;
+}
+
+int max_of_four(int a, int b, int c, int d) {
+    return max(max(a, b), max(c, d));
+}
+
+int main() {
+    int a, b, c, d;
+    scanf("%d %d %d %d", &a, &b, &c, &d);
+    int ans = max_of_four(a, b, c, d);
+    printf("%d", ans);
+    
+    return 0;
+}
+```
 ## Output:
-//paste your output here
+
+<img width="641" height="294" alt="image" src="https://github.com/user-attachments/assets/26a40288-e5df-4343-8303-616dd1faf0de" />
+
 
 ## Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,10 +56,47 @@ To write a C program to print the maximum values for the AND, OR and XOR compari
 7.	Call the calculate_the_max function with input values.
  
 ## Program:
-//type your code here
+```
+#include <stdio.h>
 
+void calculate_the_maximum(int n, int k) {
+    int max_and = 0;
+    int max_or = 0;
+    int max_xor = 0;
+
+    for (int a = 1; a <= n; a++) {
+        for (int b = a + 1; b <= n; b++) {
+            int and_val = a & b;
+            int or_val = a | b;
+            int xor_val = a ^ b;
+
+            if (and_val < k && and_val > max_and) {
+                max_and = and_val;
+            }
+            if (or_val < k && or_val > max_or) {
+                max_or = or_val;
+            }
+            if (xor_val < k && xor_val > max_xor) {
+                max_xor = xor_val;
+            }
+        }
+    }
+
+    printf("%d\n%d\n%d\n", max_and, max_or, max_xor);
+}
+
+int main() {
+    int n, k;
+    
+    scanf("%d %d", &n, &k);
+    calculate_the_maximum(n, k);
+    
+    return 0;
+}
+```
 ## Output:
-//paste your output here
+<img width="439" height="326" alt="image" src="https://github.com/user-attachments/assets/b87c9ae3-c13b-490e-a388-8ca926d9e7d8" />
+
 
 ## Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -60,10 +117,67 @@ To write a C program to write the logic for the requests
 5.	Use a for loop to iterate over the queries.
  
 ## Program:
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+int* total_number_of_books;
+int** total_number_of_pages;
+
+int main() {
+    int total_number_of_shelves;
+    scanf("%d", &total_number_of_shelves);
+
+    int total_number_of_queries;
+    scanf("%d", &total_number_of_queries);
+
+    total_number_of_books = (int*)calloc(total_number_of_shelves, sizeof(int));
+    total_number_of_pages = (int**)malloc(total_number_of_shelves * sizeof(int*));
+
+    for (int i = 0; i < total_number_of_shelves; i++) {
+        total_number_of_pages[i] = NULL;
+    }
+
+    while (total_number_of_queries--) {
+        int type_of_query;
+        scanf("%d", &type_of_query);
+
+        if (type_of_query == 1) {
+            int x, y;
+            scanf("%d %d", &x, &y);
+
+            // Logic for Type 1 query:
+            int current_books = *(total_number_of_books + x);
+            *(total_number_of_pages + x) = (int*)realloc(
+                *(total_number_of_pages + x),
+                (current_books + 1) * sizeof(int)
+            );
+            *(*(total_number_of_pages + x) + current_books) = y;
+            *(total_number_of_books + x) = current_books + 1;
+
+        } else if (type_of_query == 2) {
+            int x, y;
+            scanf("%d %d", &x, &y);
+            printf("%d\n", *(*(total_number_of_pages + x) + y));
+        } else {
+            int x;
+            scanf("%d", &x);
+            printf("%d\n", *(total_number_of_books + x));
+        }
+    }
+
+    for (int i = 0; i < total_number_of_shelves; i++) {
+        free(*(total_number_of_pages + i));
+    }
+    free(total_number_of_pages);
+    free(total_number_of_books);
+
+    return 0;
+}
+```
 ## Output:
-//paste your output here
+
+<img width="317" height="218" alt="image" src="https://github.com/user-attachments/assets/54059143-238d-4db8-97b0-a4d11f96164d" />
 
 
 ## Result:
@@ -86,10 +200,23 @@ To write a C program print the sum of the integers in the array.
 
 
 ## Program:
-//type your code here
+```
+#include <stdio.h>
+int main(){
+    int n,a;
+    int sum = 0;
+    scanf("%d",&n);
+    for(int i = 0;i<n;i++){
+        scanf("%d",&a);
+        sum+=a;
+    }
+    printf("%d",sum);
+}
+```
 
 ## Output:
-//paste your output here
+
+<img width="1303" height="304" alt="image" src="https://github.com/user-attachments/assets/dab9f754-d68f-492c-a6ac-15f66f1b5e55" />
 
  
 
@@ -118,10 +245,38 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 ## Program:
-//type your code here
+```
+#include <stdio.h>
+#include <ctype.h>
 
+int main() {
+    char sentence[1000];
+    int count = 0;
+    int inWord = 0;
+
+    printf("Enter a sentence: ");
+    fgets(sentence, sizeof(sentence), stdin);
+
+    for (int i = 0; sentence[i] != '\0'; i++) {
+        // Check if the character is a space, newline, tab, or punctuation
+        if (isspace(sentence[i]) || ispunct(sentence[i])) {
+            inWord = 0;
+        } else if (inWord == 0) {
+            // First non-space/non-punctuation character of a new word
+            inWord = 1;
+            count++;
+        }
+    }
+
+    printf("Number of words: %d\n", count);
+
+    return 0;
+}
+```
 ## Output:
-//paste your output here
+
+<img width="566" height="216" alt="image" src="https://github.com/user-attachments/assets/7a48c198-03cb-44a0-ba5e-8ac2689751a6" />
+
 
 
 
